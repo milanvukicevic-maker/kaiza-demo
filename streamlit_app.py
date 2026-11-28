@@ -182,7 +182,12 @@ očekivati da menadžer, koji ima mnogo drugih obaveza, osam sati sedi pred ekra
 koji rutinske odluke donosi u granicama mandata, i sa odlučivanjem preko telefona, menadžer se uključuje samo kad
 je potrebna njegova odluka — u pogonu, van kruga preduzeća ili dok obavlja druge poslove. To je potpuno druga
 dimenzija rada i to sistem KAIZA čini prihvatljivim za mikro, mala i srednja preduzeća.
-
+""")
+        # klikabilan prikaz telefona poslovodje i menadzera (korisnik 2026-11-28; _izvor_novi_demo/napravi_odluke_html.py)
+        preuzmi('odlucivanje_na_daljinu.html', '↗ Telefon poslovođe i telefon menadžera')
+        st.caption('Otvara se u pregledaču, bez instalacije: rutinu rešava zamenik u granicama mandata, a menadžeru '
+                   'telefon javi samo izuzetak — zvukom i vibracijom, sa Odobri / Odbij na jedan dodir.')
+        st.markdown("""
 Zato što složen posao planiranja i upravljanja sistemom čini vizuelnim i lako razumljivim. Zato što
 kombinujući metode organizacije i upravljanja sistemima sa matematičkim metodama, obezbeđuje visoku tačnost
 dobijenih izlaznih informacija i odluka u skladu sa njima u meri koliko su tačni ulazni podaci. Najranjiviji deo
