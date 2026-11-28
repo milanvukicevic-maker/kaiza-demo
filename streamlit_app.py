@@ -4,7 +4,9 @@ Bez slika u tekstu, osim seme sistema sa povratnom vezom (KADA) -- korisnik 2026
 kao KLIKABILNI samostalni HTML fajlovi iz kopije pogona u TEST rezimu (simulirani sat), svaki posebno; u Pretpodeli
 se operacije mogu pomerati. Normiranje = kartica Normiranje panela sa istim Python kodom alata u pregledacu
 (Pyodide), vidi _izvor_novi_demo/napravi_normiranje_html.py. GDE = telefon poslovodje (stranica /tablet) i Podela
-rada krojacnice u jednoj stranici, povezani zajednickim stanjem (_izvor_novi_demo/napravi_gde_html.py). Poslednji ekran je poziv „Test u proizvodnji“ sa kontaktom. Prethodne verzije (lokalno): streamlit_app_5_ekrana.py, streamlit_app_12_koraka.py."""
+rada fabrike (Komoda, Orman) u jednoj stranici, povezani zajednickim stanjem, pogonski sat (od 28.11.2026
+_izvor_novi_demo/napravi_gde_fabrika_html.py; ranije krojacnica, napravi_gde_html.py). ZASTO = telefon poslovodje i
+telefon menadzera sa zamenikom (_izvor_novi_demo/napravi_odluke_html.py). Poslednji ekran je poziv „Test u proizvodnji“ sa kontaktom. Prethodne verzije (lokalno): streamlit_app_5_ekrana.py, streamlit_app_12_koraka.py."""
 import os
 import streamlit as st
 
