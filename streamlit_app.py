@@ -84,7 +84,7 @@ def napomena_klik(kolona=None) -> None:
 
 def kontakt() -> None:
     st.markdown('    **Dr Milan R. VUKIĆEVIĆ, dipl. inž.**')
-    st.markdown('    **060/329-1451**')
+    st.markdown('    **062/978-0976**')
     st.markdown('    **milan.vukicevic@kaiza.rs**')
 
 
