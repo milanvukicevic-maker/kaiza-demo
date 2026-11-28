@@ -187,8 +187,9 @@ dimenzija rada i to sistem KAIZA čini prihvatljivim za mikro, mala i srednja pr
 """)
         # klikabilan prikaz telefona poslovodje i menadzera (korisnik 2026-11-28; _izvor_novi_demo/napravi_odluke_html.py)
         preuzmi('odlucivanje_na_daljinu.html', '↗ Telefon poslovođe i telefon menadžera')
-        st.caption('Otvara se u pregledaču, bez instalacije: rutinu rešava zamenik u granicama mandata, a menadžeru '
-                   'telefon javi samo izuzetak — zvukom i vibracijom, sa Odobri / Odbij na jedan dodir.')
+        st.caption('Otvara se u pregledaču, bez instalacije: zamenik daje T1 i sitan kvar zatvara po mandatu, '
+                   'poslovođa šalje T2–T5 i prijavljuje poremećaj, a menadžer na telefonu sve vidi i uključuje se '
+                   'samo kad nešto prelazi mandat.')
         st.markdown("""
 Zato što složen posao planiranja i upravljanja sistemom čini vizuelnim i lako razumljivim. Zato što
 kombinujući metode organizacije i upravljanja sistemima sa matematičkim metodama, obezbeđuje visoku tačnost
