@@ -6,7 +6,8 @@ se operacije mogu pomerati. Normiranje = kartica Normiranje panela sa istim Pyth
 (Pyodide), vidi _izvor_novi_demo/napravi_normiranje_html.py. GDE = telefon poslovodje (stranica /tablet) i Podela
 rada fabrike (Komoda, Orman) u jednoj stranici, povezani zajednickim stanjem, pogonski sat (od 28.11.2026
 _izvor_novi_demo/napravi_gde_fabrika_html.py; ranije krojacnica, napravi_gde_html.py). ZASTO = telefon poslovodje i
-telefon menadzera sa zamenikom (_izvor_novi_demo/napravi_odluke_html.py). Poslednji ekran je poziv „Test u proizvodnji“ sa kontaktom. Prethodne verzije (lokalno): streamlit_app_5_ekrana.py, streamlit_app_12_koraka.py."""
+telefon menadzera sa zamenikom (_izvor_novi_demo/napravi_odluke_html.py). KOLIKO (2026-12-03) = rezerva kapaciteta,
+racunica sa udelom prekovremenog rada posetioca. Poslednji ekran je poziv „Test u proizvodnji“ sa kontaktom. Prethodne verzije (lokalno): streamlit_app_5_ekrana.py, streamlit_app_12_koraka.py."""
 import os
 import streamlit as st
 
@@ -93,7 +94,8 @@ def kontakt() -> None:
 if 'korak' not in st.session_state:
     st.session_state.korak = 0
 
-KORACI = ['ŠTA radi?', 'GDE se koristi?', 'KAKO se koristi?', 'KADA se koristi?', 'ZAŠTO KAIZA?', 'Test u proizvodnji']
+KORACI = ['ŠTA radi?', 'GDE se koristi?', 'KAKO se koristi?', 'KADA se koristi?', 'ZAŠTO KAIZA?',
+          'KOLIKO vremena radna mesta zaista rade?', 'Test u proizvodnji']
 
 st.title('KAIZA')
 st.markdown('<div class="kaiza-podnaslov">Odlučivanje na daljinu i upravljanje proizvodnjom</div>'
@@ -206,6 +208,38 @@ definisanjem kriterijuma kod svakog pokreta. Sporija, ali i tačnija.
     st.caption('Isti ekran i isti proračun kao u sistemu: izvorni postupak (MTM-2), simulacija i dokument normiranih '
                'operacija. Pri otvaranju je potrebna internet veza; prvo učitavanje traje 10–30 sekundi. Upisi '
                'ostaju dok je stranica otvorena.')
+
+elif korak == 5:
+    # rezerva kapaciteta (korisnik 2026-12-03): korišćenje kapaciteta = rezultat dugogodišnjih merenja; efekat svako
+    # prepoznaje po samo njemu poznatom udelu prekovremenog rada -- zato računica sa njegovim brojem, ništa se ne čuva
+    with tekst:
+        st.header('KOLIKO vremena radna mesta zaista rade?')
+        st.markdown("""
+Merenja metodom trenutnih zapažanja, koja autor sistema KAIZA vodi od 1981. godine, i više od hiljadu
+istraživanja njegovih studenata u preduzećima pokazuju isto: u prekidnoj proizvodnji radna mesta operativno rade
+**15–20 % radnog vremena**. Ostatak odlazi na transport, pripremu, kontrolu, čekanje materijala i naloga,
+zastoje i vreme bez posla. To nije ocena rada ljudi u pogonu, nego posledica organizacije koja ne vidi gde se
+vreme gubi.
+
+Istovremeno, mnoga preduzeća plaćaju prekovremeni rad da bi narudžbinu završila do roka. Zakon o radu dozvoljava
+do 8 sati nedeljno po zaposlenom — petinu redovnog radnog vremena. Deo proizvodnje se tada radi posle smene, po
+uvećanoj zaradi, pa u redovnom vremenu radna mesta rade još manje od izmerenog: uz prekovremeni rad blizu
+zakonske granice, oko **12–16 %**. Koliki je prekovremeni rad u Vašem pogonu, znate samo Vi.
+""")
+        ot = st.slider('Prekovremeni rad u Vašem pogonu, u % redovnog radnog vremena', 0, 20, 10, key='ot_udeo',
+                       help='Zakonska granica je 8 sati nedeljno od 40, tj. 20 %. Broj se nigde ne čuva.')
+        dole, gore = 15 / (1 + ot / 100), 20 / (1 + ot / 100)
+        f = lambda v: f'{v:.1f}'.replace('.', ',')
+        st.markdown(f"""
+- Udeo operativnog vremena u redovnom radnom vremenu: **{f(dole)}–{f(gore)} %**
+- Jedan procentni poen više: **{f(100 / gore)}–{f(100 / dole)} % više proizvodnje** sa istim ljudima i mašinama
+""")
+        st.markdown("""
+Niska polazna osnova je zato i najveća prilika: rezerva kapaciteta već postoji, u istim mašinama i ljudima.
+KAIZA meri udeo operativnog vremena u svakom periodu, na dve osnove — samo za redovno vreme i zajedno sa
+prekovremenim radom — i pokazuje gde se vreme gubi: po radnom mestu i po vrsti uzroka. Svaka preduzeta mera
+proverava se u sledećem periodu.
+""")
 
 else:
     with tekst:
