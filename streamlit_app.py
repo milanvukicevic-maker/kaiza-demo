@@ -215,8 +215,8 @@ elif korak == 5:
     with tekst:
         st.header('KOLIKO vremena radna mesta zaista rade?')
         st.markdown("""
-Merenja metodom trenutnih zapažanja, koja autor sistema KAIZA vodi od 1981. godine, i više od hiljadu
-istraživanja njegovih studenata u preduzećima pokazuju isto: u prekidnoj proizvodnji radna mesta operativno rade
+Metoda trenutnih zapažanja, kojom autor sistema KAIZA meri od 1981. godine, i više od hiljadu istraživanja
+njegovih studenata u preduzećima pokazuju isto: u prekidnoj proizvodnji radna mesta operativno rade
 **15–20 % radnog vremena**. Ostatak odlazi na transport, pripremu, kontrolu, čekanje materijala i naloga,
 zastoje i vreme bez posla. To nije ocena rada ljudi u pogonu, nego posledica organizacije koja ne vidi gde se
 vreme gubi.
