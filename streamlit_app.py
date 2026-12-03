@@ -235,22 +235,21 @@ Pomoću klizača možete da vidite kako promena udela prekovremenog rada utiče 
 - Udeo operativnog vremena u redovnom radnom vremenu: **{f(dole)}–{f(gore)} %**
 - Jedan procentni poen više: **{f(100 / gore)}–{f(100 / dole)} % više proizvodnje** sa istim ljudima i mašinama
 """)
-        # sopstveni brojevi posetioca (korisnik 2026-12-03): granice udela u smeni i škart; prekovremeni rad sa klizača
-        # iznad; ništa se ne čuva. Poen se računa prema redovnom vremenu; škart = deo operativnog vremena bez ispravnih
-        # proizvoda, njegovo otklanjanje daje š/(1-š) više ispravnih proizvoda u istom vremenu.
-        st.markdown('Unesite granice udela operativnog vremena u smeni i škart kod Vas i izračunajte efekat.')
+        # sopstveni brojevi posetioca (korisnik 2026-12-03, ispravka: prekovremeni rad, ne škart): granice udela u smeni i
+        # prekovremeni rad kod njega; isto objašnjenje kao kod klizača; ništa se ne čuva
+        st.markdown('Unesite granice udela operativnog vremena u smeni i prekovremeni rad kod Vas i izračunajte efekat.')
         u1, u2, u3 = st.columns(3)
         d_s = u1.number_input('Donja granica, %', 1.0, 100.0, 15.0, 0.5, format='%g', key='udeo_dole')
         g_s = u2.number_input('Gornja granica, %', 1.0, 100.0, 20.0, 0.5, format='%g', key='udeo_gore')
-        sk = u3.number_input('Škart, %', 0.0, 50.0, 0.0, 0.5, format='%g', key='skart')
+        ot2 = u3.number_input('Prekovremeni rad, %', 0.0, 20.0, 10.0, 0.5, format='%g', key='ot_vas',
+                              help='U % redovnog radnog vremena; zakonska granica je 20 %.')
         d_s, g_s = min(d_s, g_s), max(d_s, g_s)
-        d_r, g_r = d_s / (1 + ot / 100), g_s / (1 + ot / 100)
+        d_r, g_r = d_s / (1 + ot2 / 100), g_s / (1 + ot2 / 100)
         st.markdown(f"""
-- Udeo operativnog vremena u redovnom radnom vremenu: **{f(d_r)}–{f(g_r)} %**""" + (f""", od toga za ispravne proizvode
-  **{f(d_r * (1 - sk / 100))}–{f(g_r * (1 - sk / 100))} %**""" if sk else '') + f"""
+- Udeo operativnog vremena u redovnom radnom vremenu: **{f(d_r)}–{f(g_r)} %**
 - Jedan procentni poen više: **{f(100 / g_r)}–{f(100 / d_r)} % više proizvodnje** sa istim ljudima i mašinama
-""" + (f"- Bez škarta: **{f(100 * sk / (100 - sk))} % više ispravnih proizvoda** u istom vremenu\n" if sk else ''))
-        st.caption(f'Prekovremeni rad: {ot} % redovnog radnog vremena, sa klizača iznad. Brojevi se nigde ne čuvaju.')
+""")
+        st.caption('Brojevi se nigde ne čuvaju.')
         st.markdown("""
 Niska polazna osnova je zato i najveća prilika: rezerva kapaciteta već postoji, u istim mašinama i ljudima.
 KAIZA meri udeo operativnog vremena u svakom periodu, na dve osnove — samo za redovno vreme i zajedno sa
