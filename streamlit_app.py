@@ -99,7 +99,6 @@ KORACI = ['ŠTA radi?', 'GDE se koristi?', 'KAKO se koristi?', 'KADA se koristi?
 
 st.title('KAIZA')
 st.markdown('<div class="kaiza-podnaslov">Odlučivanje na daljinu i upravljanje proizvodnjom</div>'
-            '<div class="kaiza-ciljna">Upravljanje vođeno odstupanjem od plana</div>'
             '<div class="kaiza-ciljna">Sistem za mikro, mala i srednja preduzeća</div>'
             '<div class="kaiza-poruka">📱 Menadžer odlučuje sa bilo kog mesta — zamenik vodi rutinu po mandatu.</div>',
             unsafe_allow_html=True)
@@ -170,8 +169,8 @@ elif korak == 3:
 KAIZA je neophodan kada dinamičnost sistema postane ograničavajući faktor daljeg razvoja preduzeća. Ne postoje
 istraživanja tačke preloma, ali neka iskustva ljudi u proizvodnji kažu da se to kreće 10+ zaposlenih i da zavisi
 od vrste proizvodnje. Za sisteme sa visokom dinamičnošću procesa od presudne važnosti je to da KAIZA radi u
-realnom vremenu. Tako on menadžeru omogućava da na bazi izlaznih signala proizvodnje, donosi odgovarajuće odluke
-kojima se obezbeđuje željeno stanje sistema.
+realnom vremenu. Upravlja proizvodnjom u zatvorenoj petlji: odstupanje od plana u toku smene pokreće odluku, a odluka
+se vraća u pogon i plan. Ovo je prikazano na crtežu.
 """)
     slika('kada_povratna_veza', 'Sistem sa povratnom vezom')
 
