@@ -87,7 +87,7 @@ def napomena_klik(kolona=None) -> None:
 
 def kontakt() -> None:
     st.markdown('    **Dr Milan R. VUKIĆEVIĆ, dipl. inž.**')
-    st.markdown('    **062/978-0976**')
+    st.markdown('    **062/978-0-976**')
     st.markdown('    **milan.vukicevic@kaiza.rs**')
 
 
@@ -261,7 +261,8 @@ else:
     with tekst:
         st.header('Test u proizvodnji')
         st.markdown("""
-Tražimo **5 pogona** za test u proizvodnji, **do 45 dana**. Potrebni su
+Tražimo **5 pogona** za ekskluzivni pristup razvojnom programu KAIZA System i test u proizvodnji,
+**do 45 dana**. Potrebni su
 računar i telefon (ili tablet) poslovođe — bez dodatne opreme i bez povezivanja
 sa postojećim sistemima. Zajedno proveravamo sistem u stvarnim uslovima Vašeg
 pogona.
