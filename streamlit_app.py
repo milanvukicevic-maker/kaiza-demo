@@ -192,6 +192,16 @@ dimenzija rada i to sistem KAIZA čini prihvatljivim za mikro, mala i srednja pr
         st.caption('Otvara se u pregledaču, bez instalacije: zamenik daje T1 i sitan kvar zatvara po mandatu, '
                    'poslovođa šalje T2–T5 i prijavljuje poremećaj, a menadžer na telefonu sve vidi i uključuje se '
                    'samo kad nešto prelazi mandat.')
+        # replaniranje dopunskog posla (korisnik 2026-12-25; kaiza_sajt/nacrt_replaniranje/napravi_replaniranje.py)
+        st.markdown("""
+Zato što dopunski posao uklapa u postojeći plan bez pomeranja već ugovorenih poslova. Kada se planira unapred,
+posao koji stigne u toku perioda može da izađe iz perioda, iako na radnim mestima postoji slobodno vreme. KAIZA
+tada njegove operacije raspoređuje unazad, od kraja perioda, u slobodno vreme između operacija koje ostaju na svom
+mestu. Ako posao ni tada ne staje, sistem pokazuje koliko minuta nedostaje, a odluku donosi menadžer.
+""")
+        preuzmi('replaniranje.html', '↗ Replaniranje operacija')
+        st.caption('Otvara se u pregledaču, bez instalacije: položaj operacija pre i posle replaniranja, i koraci '
+                   'između njih.')
         st.markdown("""
 Zato što složen posao planiranja i upravljanja sistemom čini vizuelnim i lako razumljivim. Zato što
 kombinujući metode organizacije i upravljanja sistemima sa matematičkim metodama, obezbeđuje visoku tačnost
